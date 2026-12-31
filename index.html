@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Happy Birthday Lalli</title>
+    <title>Happy New Year Lalli</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -20,7 +20,7 @@
         body {
             height: 100%;
             font-family: 'Cormorant Garamond', serif;
-            background: linear-gradient(145deg, #fff0f5, #ffb6c1, #ff85a2);
+            background: linear-gradient(145deg, #0f2027, #203a4d, #2c5364);
             color: #3e3232;
             overflow-x: hidden;
             cursor: default;
@@ -36,7 +36,7 @@
             width: 300px;
             height: 300px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 182, 193, 0.25) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.25) 0%, transparent 70%);
             pointer-events: none;
             transform: translate(-50%, -50%);
             transition: left 0.08s ease-out, top 0.08s ease-out;
@@ -731,6 +731,45 @@
                 gap: 0.6rem;
             }
         }
+
+        /* ─── NEW YEAR STYLES ─── */
+        @keyframes newYearGlow {
+            0%, 100% {
+                text-shadow: 0 0 8px rgba(255, 215, 0, 0.8), 0 0 16px rgba(255, 215, 0, 0.6);
+            }
+            50% {
+                text-shadow: 0 0 12px rgba(255, 215, 0, 1), 0 0 24px rgba(255, 215, 0, 0.8);
+            }
+        }
+        .hero-content .script-text {
+            animation: newYearGlow 3s ease-in-out infinite alternate;
+        }
+        .navbar {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+        }
+        .navbar .logo {
+            color: #d66a7a;
+        }
+        .nav-links a {
+            color: #3e3232;
+        }
+        .nav-links a:hover {
+            color: #8f5f51;
+        }
+        .countdown-card {
+            background: rgba(255, 255, 255, 0.40);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+        }
+        .countdown-card .script-text {
+            color: #d66a7a;
+        }
+        .countdown strong {
+            color: #8f5f51;
+        }
+        .countdown span {
+            color: #7a5f5f;
+        }
     </style>
 </head>
 <body style="--hero-image: url('assets/ts.jpeg');">
@@ -748,7 +787,7 @@
     <nav class="navbar glass">
         <a href="index.html" class="logo">Lalli</a>
         <div class="nav-links">
-            <a href="cake.html" class="nav-link disabled-link" data-page="cake">Cake <span class="lock-icon">🔒</span></a>
+            <a href="cake.html" class="nav-link disabled-link" data-page="cake">Celebration Cake <span class="lock-icon">🔒</span></a>
             <a href="memories.html" class="nav-link disabled-link" data-page="memories">Memories <span class="lock-icon">🔒</span></a>
             <a href="reasons.html" class="nav-link disabled-link" data-page="reasons">Reasons <span class="lock-icon">🔒</span></a>
             <a href="letter.html" class="nav-link disabled-link" data-page="letter">Letter <span class="lock-icon">🔒</span></a>
@@ -772,20 +811,20 @@
         <section class="hero-content reveal">
             <p class="script-text">
                 Welcome Dudu ❤️<br />
-                It's a little universe made just for you
+                Here's to a beautiful beginning, made just for you
             </p>
             <p class="hero-desc">
-                Happy Birthday to the girl who makes ordinary days feel a little more beautiful,<br />
-                and my world a whole lot brighter. ❤️
+                Happy New Year to the girl who makes every ordinary moment feel magical,<br />
+                and every year brighter just by being in it. ❤️
             </p>
             <div class="hero-actions">
-                <a class="btn primary disabled-btn" id="cakeBtn" href="cake.html">🎂 Cut the Cake</a>
-                <a class="btn ghost disabled-btn" id="letterBtn" href="letter.html">💌 Read Letter</a>
+                <a class="btn primary disabled-btn" id="cakeBtn" href="cake.html">🎆 Start the Celebration</a>
+                <a class="btn ghost disabled-btn" id="letterBtn" href="letter.html">💌 Read Your New Year Letter</a>
             </div>
         </section>
 
         <aside class="countdown-card glass reveal delay-1">
-            <p class="script-text">birthday countdown</p>
+            <p class="script-text">new year countdown</p>
             <div class="countdown" id="countdown">
                 <div><strong id="days">00</strong><span>Days</span></div>
                 <div><strong id="hours">00</strong><span>Hours</span></div>
@@ -803,7 +842,7 @@
             <span class="scold-emoji">🙈</span>
             <h2>Oopssiee Dudu!</h2>
             <p>
-                <span id="scoldMessage">This page is locked until your birthday!</span>
+                <span id="scoldMessage">This page is locked until midnight on New Year's Eve!</span>
                 <br />
                 <span style="font-size:0.9rem;opacity:0.7;">You're early, baby girl. Wait just a little bit longer...</span>
             </p>
@@ -833,7 +872,7 @@
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
         (function initFloatingBg() {
             const container = document.getElementById('floatingBg');
-            const emojis = ['🌸', '✨', '💖', '🌷', '💕', '🌟', '🌺', '💗', '🌈', '🌹', '💝', '🌻'];
+            const emojis = ['🎉', '🎊', '✨', '🎆', '🎇', '🌟', '🌈', '💖', '💫', '🌌', '🌠', '🌻'];
             for (let i = 0; i < 30; i++) {
                 const span = document.createElement('span');
                 span.textContent = emojis[i % emojis.length];
@@ -849,7 +888,7 @@
         // 3.  BUBBLE GENERATOR
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
         const bubbleContainer = document.getElementById('bubbleContainer');
-        const bubbleEmojis = ['💗', '🌸', '✨', '💖', '🌷', '💕', '🌟', '🌺', '🌈', '🌹', '💝', '🌻', '🎀', '💫', '🦋'];
+        const bubbleEmojis = ['🎉', '🎊', '✨', '🎆', '🎇', '🌟', '🌈', '💖', '💫', '🌌', '🌠', '🌻'];
 
         function spawnBubble() {
             const el = document.createElement('div');
@@ -873,7 +912,7 @@
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
         // 4.  COUNTDOWN
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        const birthdayDate = new Date('2026-09-02T00:00:00').getTime();
+        const birthdayDate = new Date('2027-01-01T00:00:00').getTime();
 
         function updateCountdown() {
             const now = Date.now();
@@ -908,12 +947,12 @@
 
         const scoldMessages = [
             "🙈 Oopssiee! You're too early, baby girl!",
-            "😤 Wait wait wait! It's not your birthday yet!",
+            "😤 Wait wait wait! It's not midnight yet!",
             "🤭 Someone's excited! But patience, my love...",
             "🙄 Dudu, you can't cheat time!",
             "😘 I love your enthusiasm, but wait a little longer!",
             "💖 The surprise is worth waiting for, trust me!",
-            "🌸 Not yet, my love! The magic happens on 2nd September!"
+            "🌸 Not yet, my love! The magic begins at midnight on 1st January!"
         ];
 
         function getTimeRemaining() {
@@ -944,7 +983,7 @@
             if (remaining) {
                 scoldTimer.textContent = `⏳ ${remaining} remaining`;
             } else {
-                scoldTimer.textContent = '🎉 It\'s your birthday!';
+                scoldTimer.textContent = '🎉 It\'s a New Year!';
             }
 
             scoldOverlay.classList.add('active');
@@ -1019,7 +1058,7 @@
                 }, 700);
             }
 
-            console.log('🎉🔓 UNLOCKED: Happy Birthday Lalli! Everything is accessible!');
+            console.log('🎉🔓 UNLOCKED: Happy New Year Lalli! Everything is accessible!');
         }
 
         // ─── TOAST ───
@@ -1049,136 +1088,105 @@
         })();
 
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        // 7.  MUSIC BUTTON — FIXED WITH ACTUAL AUDIO!
+        // 7.  NEW YEAR MUSIC SYNTHESIZER
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
         const musicBtn = document.getElementById('musicBtn');
+        let musicContext = null;
+        let musicTimer = null;
+        let melodyIndex = 0;
 
-        // Create audio element for birthday song
-        let audio = null;
+        const newYearMelody = [
+            523.25, 659.25, 783.99, 659.25,
+            587.33, 698.46, 880.00, 698.46,
+            523.25, 659.25, 783.99, 1046.50,
+            880.00, 783.99, 659.25, 523.25
+        ];
 
         function initAudio() {
-            if (!audio) {
-                try {
-                    audio = new Audio('assets/bday.mp3');
-                    audio.loop = true;
-                    audio.volume = 0.6;
-                } catch (e) {
-                    console.log('Audio file not found — using fallback beep');
-                    // Fallback: create a simple oscillator if browser supports it
-                    try {
-                        const ctx = new(window.AudioContext || window.webkitAudioContext)();
-                        // We'll use this as a fallback later
-                    } catch (e2) {}
-                }
+            if (!musicContext) {
+                musicContext = new (window.AudioContext || window.webkit.AudioContext)();
             }
-            return audio;
+            if (musicContext.state === 'suspended') musicContext.resume();
+            return musicContext;
+        }
+
+        function playMelodyNote() {
+            if (!musicContext) return;
+
+            const oscillator = musicContext.createOscillator();
+            const gain = musicContext.createGain();
+            const shimmer = musicContext.createOscillator();
+            const shimmerGain = musicContext.createGain();
+
+            oscillator.type = 'triangle';
+            oscillator.frequency.value = newYearMelody[melodyIndex % newYearMelody.length];
+            shimmer.type = 'sine';
+            shimmer.frequency.value = oscillator.frequency.value * 2;
+
+            const now = musicContext.currentTime;
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.12, now + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+            shimmerGain.gain.setValueAtTime(0.0001, now);
+            shimmerGain.gain.exponentialRampToValueAtTime(0.025, now + 0.03);
+            shimmerGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
+
+            oscillator.connect(gain).connect(musicContext.destination);
+            shimmer.connect(shimmerGain).connect(musicContext.destination);
+            oscillator.start(now);
+            shimmer.start(now);
+            oscillator.stop(now + 0.5);
+            shimmer.stop(now + 0.4);
+            melodyIndex++;
+        }
+
+        function startNewYearMusic() {
+            initAudio();
+            if (musicTimer) return;
+            playMelodyNote();
+            musicTimer = setInterval(playMelodyNote, 520);
+        }
+
+        function stopNewYearMusic() {
+            if (musicTimer) {
+                clearInterval(musicTimer);
+                musicTimer = null;
+            }
         }
 
         function toggleMusic() {
-            const btn = musicBtn;
-            const isPlaying = btn.classList.contains('playing');
-
+            const isPlaying = musicBtn.classList.contains('playing');
             if (isPlaying) {
-                // Stop music
-                if (audio) {
-                    audio.pause();
-                    audio.currentTime = 0;
-                }
-                btn.classList.remove('playing');
-                btn.textContent = '♪';
-                console.log('🎵 Music paused');
+                stopNewYearMusic();
+                musicBtn.classList.remove('playing');
+                musicBtn.textContent = '♪';
+                showToast('🎵 New Year melody paused');
             } else {
-                // Start music
-                const audioEl = initAudio();
-
-                if (audioEl) {
-                    // Try to play
-                    const playPromise = audioEl.play();
-                    if (playPromise !== undefined) {
-                        playPromise
-                            .then(() => {
-                                btn.classList.add('playing');
-                                btn.textContent = '♫';
-                                console.log('🎵 Music playing!');
-                            })
-                            .catch((err) => {
-                                console.log('Autoplay blocked — clicking again will play');
-                                // Browser blocked autoplay — show a message or retry
-                                // We'll retry on next click
-                                btn.classList.remove('playing');
-                                btn.textContent = '♪';
-                                // Show small notification
-                                showToast('🎵 Click again to play (autoplay blocked)');
-                            });
-                    }
-                } else {
-                    // Fallback: use Web Audio API to generate a simple tone
-                    try {
-                        const ctx = new(window.AudioContext || window.webkitAudioContext)();
-                        const oscillator = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        oscillator.connect(gain);
-                        gain.connect(ctx.destination);
-                        oscillator.type = 'sine';
-                        oscillator.frequency.value = 523.25; // C5
-                        gain.gain.value = 0.3;
-                        oscillator.start();
-                        oscillator.stop(ctx.currentTime + 0.5);
-
-                        // Play a few notes (simple fallback)
-                        const notes = [523.25, 587.33, 659.25, 783.99, 880.00];
-                        notes.forEach((freq, i) => {
-                            setTimeout(() => {
-                                const osc = ctx.createOscillator();
-                                const g = ctx.createGain();
-                                osc.connect(g);
-                                g.connect(ctx.destination);
-                                osc.type = 'sine';
-                                osc.frequency.value = freq;
-                                g.gain.value = 0.2;
-                                osc.start();
-                                osc.stop(ctx.currentTime + 0.3);
-                            }, i * 200);
-                        });
-
-                        btn.classList.add('playing');
-                        btn.textContent = '♫';
-                        showToast('🎵 Playing a little melody for you!');
-                    } catch (e) {
-                        showToast('🎵 Could not play audio — try tapping again');
-                        btn.classList.remove('playing');
-                        btn.textContent = '♪';
-                    }
-                }
+                startNewYearMusic();
+                musicBtn.classList.add('playing');
+                musicBtn.textContent = '♫';
+                showToast('🎆 New Year melody playing');
             }
         }
 
-        // Click handler for music button
         musicBtn?.addEventListener('click', function(e) {
             e.stopPropagation();
             toggleMusic();
         });
 
-        // Also try to play on first user interaction anywhere on page
         let musicStarted = false;
-
         function tryAutoPlay() {
             if (musicStarted) return;
             musicStarted = true;
-
-            // Try to play music silently on first click
-            setTimeout(() => {
-                const audioEl = initAudio();
-                if (audioEl) {
-                    audioEl.play().catch(() => {
-                        // Silently fail — user can click the button
-                        console.log('Auto-play blocked, user must click button');
-                    });
-                }
-            }, 500);
+            try {
+                startNewYearMusic();
+                musicBtn.classList.add('playing');
+                musicBtn.textContent = '♫';
+            } catch (e) {
+                console.log('Autoplay blocked — music starts after another tap');
+            }
         }
 
-        // Attempt autoplay on any user interaction
         document.addEventListener('click', tryAutoPlay, { once: true });
         document.addEventListener('touchstart', tryAutoPlay, { once: true });
 
@@ -1194,7 +1202,7 @@
                 if (remaining) {
                     scoldTimer.textContent = `⏳ ${remaining} remaining`;
                 } else {
-                    scoldTimer.textContent = '🎉 It\'s your birthday!';
+                    scoldTimer.textContent = '🎉 It\'s a New Year!';
                 }
             }
 
@@ -1249,16 +1257,15 @@
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
         // 11. CONSOLE HELP
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        console.log('🎂 Happy Birthday Lalli! 🎂');
-        console.log('📅 Countdown to 2nd September 2026');
-        console.log('🔒 All pages are locked until the big day!');
+        console.log('🎆 Happy New Year Lalli! 🎆');
+        console.log('📅 Countdown to 1st January 2027');
+        console.log('🔒 All pages are locked until midnight!');
         console.log('');
         console.log('🕵️ ─── BYPASS METHOD ───');
         console.log('  ➜ Add ?unlock=true to the URL (e.g., index.html?unlock=true)');
         console.log('');
         console.log('🎵 ─── MUSIC ───');
         console.log('  ➜ Click the ♪ button in the bottom-right corner');
-        console.log('  ➜ Music file: assets/bday.mp3');
         console.log('');
         console.log('💖 Made with love for the most special person.');
     </script>

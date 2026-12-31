@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cake | Toshi</title>
+    <title>New Year Celebration | Lalli</title>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <style>
         /* ─── RESET & BASE ─── */
@@ -18,7 +18,7 @@
         body {
             height: 100%;
             font-family: 'Cormorant Garamond', serif;
-            background: linear-gradient(145deg, #fff0f5, #ffb6c1, #ff85a2);
+            background: linear-gradient(145deg, #e0f7fa, #80deea, #26c6da);
             color: #3e3232;
             overflow-x: hidden;
             cursor: default;
@@ -31,7 +31,7 @@
             width: 300px;
             height: 300px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 182, 193, 0.25) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.25) 0%, transparent 70%);
             pointer-events: none;
             transform: translate(-50%, -50%);
             transition: left 0.08s ease-out, top 0.08s ease-out;
@@ -693,7 +693,7 @@
     <nav class="navbar glass">
         <a href="index.html" class="logo">Toshi</a>
         <div class="nav-links">
-            <a href="cake.html" class="active">Cake</a>
+            <a href="cake.html" class="active">Celebrate</a>
             <a href="memories.html">Memories</a>
             <a href="reasons.html">Reasons</a>
             <a href="letter.html">Letter</a>
@@ -704,15 +704,15 @@
     <!-- ─── MAIN ─── -->
     <main class="cake-page">
         <section>
-            <p class="script-text reveal" style="color: #8f5f51;">You mean the world to me</p>
-            <h1 class="reveal" style="color: #3e3232;">Happy Birthday Lalli</h1>
+            <p class="script-text reveal" style="color: #8f5f51;">Here’s to our next chapter</p>
+            <h1 class="reveal" style="color: #3e3232;">Happy New Year Lalli</h1>
 
             <div class="cake-section">
                 <div class="cake-glow"></div>
 
                 <div class="cake-stage-text" id="cakeStageText">🥳</div>
 
-                <div class="cake" id="birthdayCake" aria-label="birthday cake cutting animation">
+                <div class="cake" id="birthdayCake" aria-label="New Year celebration animation">
                     <div class="knife" id="knife" aria-hidden="true">
                         <span class="knife-blade"></span>
                         <span class="knife-handle"></span>
@@ -734,7 +734,7 @@
                     <div class="plate"></div>
                 </div>
 
-                <button class="cut-cake-btn" id="cutCakeBtn" type="button">🎂 Start Cake Cutting</button>
+                <button class="cut-cake-btn" id="cutCakeBtn" type="button">🎆 Start the Celebration</button>
             </div>
         </section>
 
@@ -800,7 +800,7 @@
 
             // ── Stage 4: Done ──
             stageText.textContent = '🎉 first slice for my Bubu!';
-            cutBtn.textContent = '🎂 Cake Cut! 🎉';
+            cutBtn.textContent = '🎆 2027 Begins!';
 
             // ── Confetti burst ──
             if (typeof confetti === 'function') {
@@ -837,7 +837,7 @@
             // ── Start balloons if not already ──
             if (!balloonsStarted) startBalloons();
 
-            // ── Play birthday song ──
+            // ── Play New Year melody ──
             playBirthdaySong();
         });
 
@@ -919,7 +919,7 @@
             '🌸 You are enough!', '💖 Keep shining!', '✨ You are rare!',
             '🌷 You are joy!', '💕 You are home!', '🌟 My whole world!',
             '🌺 You are perfect!', '💗 Endless love!', '🌈 You are my rainbow!',
-            '🌹 You are my rose!', '💝 You are my everything!', '🌻 Happy birthday!'
+            '🌹 You are my rose!', '💝 You are my everything!', '🌻 Happy New Year!'
         ];
 
         function createBalloon() {
@@ -997,40 +997,42 @@
         setTimeout(startBalloons, 800);
 
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        // 6.  BIRTHDAY SONG
+        // 6.  NEW YEAR MELODY
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        let audio = null;
+        let celebrationContext = null;
+        let celebrationTimer = null;
+        let celebrationIndex = 0;
+        const celebrationMelody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 523.25, 659.25, 783.99, 1046.50];
 
         function playBirthdaySong() {
             try {
-                if (!audio) {
-                    audio = new Audio('assets/bday.mp3');
-                    audio.loop = true;
-                    audio.volume = 0.6;
-                }
-                audio.play().catch(() => {
-                    // Autoplay blocked — play on next user interaction
-                    document.addEventListener('click', function startAudio() {
-                        if (audio) audio.play().catch(() => {});
-                        document.removeEventListener('click', startAudio);
-                    }, { once: true });
-                });
+                if (!celebrationContext) celebrationContext = new (window.AudioContext || window.webkitAudioContext)();
+                if (celebrationContext.state === 'suspended') celebrationContext.resume();
+                if (celebrationTimer) return;
+
+                const playNote = () => {
+                    const oscillator = celebrationContext.createOscillator();
+                    const gain = celebrationContext.createGain();
+                    const now = celebrationContext.currentTime;
+                    oscillator.type = 'triangle';
+                    oscillator.frequency.value = celebrationMelody[celebrationIndex % celebrationMelody.length];
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.11, now + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+                    oscillator.connect(gain).connect(celebrationContext.destination);
+                    oscillator.start(now);
+                    oscillator.stop(now + 0.5);
+                    celebrationIndex++;
+                };
+
+                playNote();
+                celebrationTimer = setInterval(playNote, 520);
             } catch (e) {
-                console.log('Audio not available');
+                console.log('New Year melody unavailable');
             }
         }
 
-        // Try to play song on load (may be blocked)
-        setTimeout(() => {
-            try {
-                if (!audio) {
-                    audio = new Audio('assets/bday.mp3');
-                    audio.loop = true;
-                    audio.volume = 0.6;
-                }
-                audio.play().catch(() => {});
-            } catch (e) {}
-        }, 1000);
+        setTimeout(playBirthdaySong, 1000);
 
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
         // 7.  EXTRA CONFETTI ON PAGE LOAD

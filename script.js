@@ -14,7 +14,7 @@ musicBtn?.addEventListener('click', () => {
   musicBtn.textContent = musicBtn.classList.contains('playing') ? '♫' : '♪';
 });
 
-const birthdayDate = new Date('2026-09-02T00:00:00').getTime();
+const birthdayDate = new Date('2027-01-01T00:00:00').getTime();
 function updateCountdown() {
   const countdown = $('#countdown');
   if (!countdown) return;
@@ -91,7 +91,7 @@ const reasons = [
   'You are my favorite kind of person.',
   'You make memories worth saving.',
   'You are sunshine with a little drama.',
-  'You make birthdays feel meaningful.',
+  'You make New Year feel meaningful.',
   'You are a beautiful chapter.',
   'You make every corner feel like home.',
   'You are cute without even trying.',
@@ -886,21 +886,4 @@ if (isCakePage) {
     setTimeout(() => createBalloon(), i * 300);
   }
   setInterval(createBalloon, 2500);
-
-  // ----- birthday song from assets/bday.mp3 (looped) -----
-  const audio = new Audio('assets/bday.mp3');  // change to 'asset/bday.mp3' if your folder is 'asset'
-  audio.loop = true;
-  audio.volume = 0.7;
-
-  function playSong() {
-    audio.play().catch(() => {
-      // autoplay blocked → start on first click
-      document.addEventListener('click', function startAudio() {
-        audio.play();
-        document.removeEventListener('click', startAudio);
-      }, { once: true });
-    });
-  }
-
-  setTimeout(playSong, 500);
 }

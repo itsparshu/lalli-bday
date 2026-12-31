@@ -18,7 +18,7 @@
         body {
             height: 100%;
             font-family: 'Cormorant Garamond', serif;
-            background: linear-gradient(145deg, #fff0f5, #ffb6c1, #ff85a2);
+            background: linear-gradient(145deg, #e0f7fa, #80deea, #26c6da);
             color: #3e3232;
             overflow-x: hidden;
             cursor: default;
@@ -33,7 +33,7 @@
             width: 300px;
             height: 300px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 182, 193, 0.25) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.25) 0%, transparent 70%);
             pointer-events: none;
             transform: translate(-50%, -50%);
             transition: left 0.08s ease-out, top 0.08s ease-out;
@@ -765,6 +765,111 @@
 
         — Tera Bubu ❤️`
         }];
+
+        // Replace the original birthday sequence with the 2027 New Year story.
+        letters.splice(0, letters.length,
+        {
+            greeting: "Lala... ❤️",
+            text: `Ek aur saal shuru hone wala hai.
+
+Main is saal tujhe kuch ordinary wishes nahi, kuch promises dena chahta hoon.
+
+Socha tha ki is baar tujhe 7 gifts doon—kuch tere kaam aaye, kuch tujhe khushi de, aur kuch hum dono milkar enjoy karein.
+
+Abhi saare gifts ek saath nahi de sakta. Lekin iska matlab ye thodi hai ki plans nahi hain. Toh maine tere liye 2027 ke 7 gifts soche hain.
+
+Chal, ek-ek karke batata hoon... ✨`
+        },
+        {
+            greeting: "🌸 1. Tujhe ghumane le jaana hai",
+            text: `Is saal tujhe kisi achhi si jagah ghumane le jaunga.
+
+Achha sa stay, nayi jagah, slow mornings, silly fights aur hum dono ka thoda quality time.
+
+Kahan jaana hai, ye hum saath mein decide karenge—bas 2027 mein ek achhi trip pakki hai.
+
+Mera favourite plan wahi hota hai jismein tu saath ho. ❤️`
+        },
+        {
+            greeting: "🎁 2. Tere liye ek valuable cheez",
+            text: `Ek achhi si cheez dilani hai tujhe.
+
+Abhi New Year hote hi nahi de paaunga, lekin dilaunga zaroor.
+
+Waise tu mujhe room pe band karke tala maarke chali jaati hai na? 😂 Toh main tere liye kuch laaun bhi toh kaise laaun!
+
+Aur jab main free hota hoon ki kahin chalein ya tere liye kuch mangwayein, tab tu saath hi hoti hai.
+
+Tu khud bata dena kya chahiye, ya mujhe apne dimaag se kuch sochne dena—jo bhi hoga, tere liye hoga.`
+        },
+        {
+            greeting: "🛒 3. Tera Add to Cart wala gift",
+            text: `Tere phone ko maine Add to Cart kar liya hai. Ab bas Buy Now wala button dabana baaki hai.
+
+Woh tu bata dena kab dabana hai. Hum dono saath baithkar order karenge aur tu apni pasand ka choose karegi.
+
+Is baar tu plan shuru mat karna—ye wala gift pakka hai. Ismein koi bahana nahi chalega. 😂`
+        },
+        {
+            greeting: "🌷 4. Ek achhi si date",
+            text: `Is saal ek achhi si date bhi plan karni hai.
+
+Kahin achhe se khana khayenge, thoda ghoomenge, photos lenge aur bina hurry ke time spend karenge.
+
+Har baar koi special occasion hona zaroori thodi hai kahin jaane ke liye.
+
+Kabhi simple coffee, kabhi fancy dinner—bas main chahta hoon ki har date mein hum dono ek doosre ko better jaan paayein.`
+        },
+        {
+            greeting: "📸 5. Kuch aur memories",
+            text: `Ab tak Delhi, Lucknow, Bareilly, Chandigarh, Manali aur Hyderabad ki memories hain.
+
+2027 mein is list mein aur jagah add karni hain.
+
+Aur haan, is baar photos achhe se click karenge. Sirf meri photos kharab karke kaam nahi chalega. 😂
+
+Hum photos ke liye nahi jayenge—hum memories ke liye jayenge. Aur photos un memories ko pakad ke rakhengi.`
+        },
+        {
+            greeting: "🎀 6. Ek surprise meri taraf se",
+            text: `Ye wala gift tujhe abhi nahi bataunga.
+
+Is baar apne dimaag se kuch sochunga aur tujhe surprise dunga.
+
+Tu bas wait karna. Aur nahi, iske liye hints maangne ki permission nahi hai. 😂
+
+Thoda sa mystery, thoda sa excitement—aur jab gift milega, mera best wala reaction lena zaroor.`
+        },
+        {
+            greeting: "❤️ 7. Aur ek gift jo hum dono ka hai",
+            text: `Is saal bhi aise hi saath rehna hai.
+
+Apni chhoti-chhoti baatein share karni hain, ek doosre ko tang karna hai, kabhi ladna hai, kabhi manana hai aur bahut saara time saath spend karna hai.
+
+Kuch nayi jagah jaana hai, kuch naye experiences lene hain aur kuch aisi memories banani hain jo aage jaakar hum dono ko yaad rahein.
+
+Bas Lala, ye the mere 2027 ke 7 gifts.
+
+Kuch abhi milenge, kuch ke liye thoda wait karna padega—lekin jo bhi plan kiya hai, sach mein tere saath karna hai.`
+        },
+        {
+            greeting: "Happy New Year, meri Lalli ❤️",
+            text: `Pata nahi agla saal kaisa jaayega.
+
+Lekin itna zaroor chahta hoon ki jab 2027 khatam ho, toh humare paas is saal se bhi zyada stories hon ek doosre ko sunane ke liye.
+
+Naye saal mein sabse acchi baat jo mangunga, woh ye hai ki tu meri zindagi mein aise hi rahe—meri partner-in-chaos, meri favourite person aur meri apni Lala.
+
+Chal Lala, ab ek aur saal ki memories banate hain.
+
+Happy New Year meri Lalli. ❤️
+
+Tera Dudu.`
+        });
+
+        // Keep counter and navigation in sync with the new letter sequence.
+        const letterCounter = document.getElementById('letterCounter');
+        if (letterCounter) letterCounter.textContent = `1 / ${letters.length}`;
 
         // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
         // 5.  LETTER ENGINE
